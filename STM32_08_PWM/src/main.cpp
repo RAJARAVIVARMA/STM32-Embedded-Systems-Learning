@@ -6,7 +6,6 @@ const int BUTTON_PIN = PA7;
 const int brightnessValues[6] = {0, 51, 102, 153, 204, 255};
 volatile int brightnessLevel = 0;
 
-int brightness = 0;
 
 void buttonISR()
 {

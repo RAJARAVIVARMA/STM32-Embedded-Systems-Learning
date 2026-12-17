@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "author": "Black",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-st-nucleo-c031c6",
+      "id": "stm32",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 200,
+      "left": 350,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 40,
+      "left": 360,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 130,
+      "left": 300,
+      "attrs": { "value": "330" }
+    }
+  ],
+  "connections": [
+    ["stm32:3V3.1", "pot1:VCC", "red", []],
+    ["stm32:GND.5", "pot1:GND", "black", []],
+    ["stm32:PA0", "pot1:SIG", "green", []],
+    ["stm32:PA6", "r1:1", "green", []],
+    ["r1:2", "led1:A", "red", []],
+    ["led1:C", "stm32:GND.6", "black", []]
+  ],
+  "dependencies": {}
+}
